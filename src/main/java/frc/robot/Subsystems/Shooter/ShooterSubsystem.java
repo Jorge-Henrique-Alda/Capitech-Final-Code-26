@@ -1,6 +1,5 @@
 package frc.robot.Subsystems.Shooter;
 
-
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -18,7 +17,7 @@ import frc.robot.Subsystems.Indexter.IndexterSubsystem;
 import java.util.function.DoubleSupplier;
 
 public class ShooterSubsystem extends SubsystemBase {
-    private final SparkMax Shooter07Max = new SparkMax(7,MotorType.kBrushed);
+    private final SparkMax Shooter08Max = new SparkMax(8,MotorType.kBrushed);
     private Sstate currentSstate = Sstate.OFF;
 
     public enum Sstate {
@@ -26,9 +25,9 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public ShooterSubsystem() {
-        SparkMaxConfig Shooter07Config = new SparkMaxConfig();
-        Shooter07Config.idleMode(IdleMode.kCoast);
-        Shooter07Max.configure(Shooter07Config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        SparkMaxConfig Shooter08Config = new SparkMaxConfig();
+        Shooter08Config.idleMode(IdleMode.kCoast);
+        Shooter08Max.configure(Shooter08Config, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
 
@@ -70,19 +69,19 @@ public class ShooterSubsystem extends SubsystemBase {
     public void periodic() {
 
         switch (currentSstate) {
-            case OFF: Shooter07Max.set(0);
+            case OFF: Shooter08Max.set(0);
 
                 break;
 
-            case LOW: Shooter07Max.set(-0.25);
+            case LOW: Shooter08Max.set(-0.25);
 
                 break;
 
-            case SHOOTER: Shooter07Max.set(-0.5);
+            case SHOOTER: Shooter08Max.set(-0.5);
 
                 break;
 
-            case OUTTAKE: Shooter07Max.set(0.5);
+            case OUTTAKE: Shooter08Max.set(0.5);
 
                 break;
 

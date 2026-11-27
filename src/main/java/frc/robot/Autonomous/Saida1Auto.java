@@ -10,17 +10,18 @@ import frc.robot.Subsystems.Indexter.IndexterSubsystem;
 
 public class Saida1Auto implements AutonomousRoutine {
 
-    private DriverSubsystem drivetrain = new DriverSubsystem();
-    private IntakeSubsystem intake = new IntakeSubsystem();
-    private ShooterSubsystem shooter = new ShooterSubsystem();
-    private IndexterSubsystem indexter = new IndexterSubsystem();
-    private IndexterSSubsystem indexterShooter = new IndexterSSubsystem();
+    private final DriverSubsystem drivetrain;
+    private final IntakeSubsystem intake;
+    private final ShooterSubsystem shooter;
+    private final IndexterSubsystem indexter;
+    private final IndexterSSubsystem indexterShooter;
 
 
     // === TEMPORIZADOR ===
     private final Timer timer = new Timer();
 
     // === STATE MACHINE ===
+    // (INTAKE, INDEXTER e SHOOTER ainda não são usados por esta rotina; ficam reservados para etapas futuras.)
     private enum AutoState {
         PREPARING,
         DRIVER,
@@ -37,7 +38,7 @@ public class Saida1Auto implements AutonomousRoutine {
     public Saida1Auto(DriverSubsystem drivetrain,
                       IntakeSubsystem intake,
                       IndexterSubsystem indexter,
-                      ShooterSubsystem shooter) {
+                      ShooterSubsystem shooter, IndexterSSubsystem indexterShooter) {
         this.drivetrain = drivetrain;
         this.intake = intake;
         this.indexter = indexter;
@@ -87,26 +88,27 @@ public class Saida1Auto implements AutonomousRoutine {
 
             case DRIVER:
 
-                drivetrain.arcadeDrive(0.5, 0.0);
-
                 if (timer.hasElapsed(1)) {
-                    drivetrain.arcadeDrive(-0.5, 0.0);
 
-                    intake.setLOW();
-                    indexter.setLOW();
-                    indexterShooter.setLOW();
-                    shooter.setLOW();
+                    drivetrain.stop();
+
+                    intake.setOFF();
+                    indexter.setOFF();
+                    indexterShooter.setOFF();
+                    shooter.setOFF();
 
                     timer.stop();
 
                     currentState = AutoState.FINISH;
                 }
-                else {drivetrain.arcadeDrive(0.5, 0.0);
+                else {
+                    drivetrain.arcadeDrive(0.5, 0.0, false);
 
                     intake.setLOW();
                     indexter.setLOW();
                     indexterShooter.setLOW();
-                    shooter.setLOW();}
+                    shooter.setLOW();
+                }
 
                 break;
 

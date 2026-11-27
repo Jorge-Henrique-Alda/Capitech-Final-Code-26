@@ -11,8 +11,9 @@ public class AutonomousManager {
     // === SUBSYSTEMS ===
     private final DriverSubsystem drivetrain;
     private final IntakeSubsystem intake;
-    private  final IndexterSubsystem indexter;
+    private final IndexterSubsystem indexter;
     private final ShooterSubsystem shooter;
+    private final IndexterSSubsystem indexterShooter;
 
     // === AUTONOMOUS ATUAL ===
     private AutonomousRoutine activeRoutine;
@@ -23,6 +24,7 @@ public class AutonomousManager {
         this.intake = intake;
         this.indexter = indexter;
         this.shooter = shooter;
+        this.indexterShooter = indexterShooter;
     }
     // === INICIAR AUTONOMOUS ===
     public void start(String selectedAuto) {
@@ -37,11 +39,13 @@ public class AutonomousManager {
                         drivetrain,
                         intake,
                         indexter,
-                        shooter
+                        shooter,
+                        indexterShooter
                 );
 
                 break;
 
+            // "Default Auto" não executa nada de propósito. Para andar no autônomo, selecione "Auto 1" no dashboard.
             case "DEFAULT":
                 activeRoutine = null;
                 break;
@@ -55,6 +59,7 @@ public class AutonomousManager {
     // === ATUALIZAR AUTONOMOUS ===
     public void periodic() {
         if (activeRoutine == null) {
+            drivetrain.arcadeDrive(0.0, 0.0);
             return;
         }
         activeRoutine.periodic();
@@ -79,6 +84,7 @@ public class AutonomousManager {
         intake.setOFF();
         indexter.setOFF();
         shooter.setOFF();
+        indexterShooter.setOFF();
 
     }
 }

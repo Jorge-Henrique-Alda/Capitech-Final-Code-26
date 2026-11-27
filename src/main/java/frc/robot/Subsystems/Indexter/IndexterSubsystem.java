@@ -13,7 +13,7 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 public class IndexterSubsystem extends SubsystemBase {
 
     private final SparkMax Indexter06Max =
-            new SparkMax(6, MotorType.kBrushed);
+            new SparkMax(6, MotorType.kBrushless);
 
     private Idstate currentIdstate = Idstate.OFF;
 

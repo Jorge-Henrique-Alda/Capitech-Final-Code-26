@@ -42,7 +42,6 @@ public class Robot extends TimedRobot {
                     shooter);
 
     private final XboxController controller1 = new XboxController(0);
-    private final XboxController controller2 = new XboxController(1);
 
     private enum Modo {
         OFF,
@@ -69,6 +68,7 @@ public class Robot extends TimedRobot {
         intake.setOFF();
         indexter.setOFF();
         shooter.setOFF();
+        indexterShooter.setOFF();
 
         switch (novo) {
 
@@ -79,8 +79,6 @@ public class Robot extends TimedRobot {
 
             case SHOOTER:
                 shooter.setShooter();
-                indexter.setShooter();
-                indexterShooter.setShooter();
                 tiroTimer.restart();
 
                 break;
@@ -134,12 +132,20 @@ public class Robot extends TimedRobot {
         intake.periodic();
         indexter.periodic();
         shooter.periodic();
+        indexterShooter.periodic();
     }
 
     @Override
     public void autonomousInit() {
 
+        setModo(Modo.OFF);
+        drivetrain.stop();
+
         m_autoSelected = m_chooser.getSelected();
+
+        if (m_autoSelected == null) {
+            m_autoSelected = kDefaultAuto;
+        }
 
         System.out.println(
                 "Auto selected: " + m_autoSelected
@@ -162,7 +168,7 @@ public class Robot extends TimedRobot {
         setModo(Modo.OFF);
 
         lastRightTriggerState =
-                controller2.getRightTriggerAxis() > 0.5;
+                controller1.getRightTriggerAxis() > 0.5;
     }
 
 
@@ -175,22 +181,22 @@ public class Robot extends TimedRobot {
 
         double giro =
                 -MathUtil.applyDeadband(
-                        controller1.getLeftX(), 0.1);
+                        controller1.getRightX(), 0.1);
 
         drivetrain.arcadeDrive(velocidade, giro);
 
-        boolean currentA = controller2.getAButton();
-        boolean currentB = controller2.getBButton();
-        boolean currentX = controller2.getXButton();
-        boolean currentY = controller2.getYButton();
+        boolean currentA = controller1.getAButton();
+        boolean currentB = controller1.getBButton();
+        boolean currentX = controller1.getXButton();
+        boolean currentY = controller1.getYButton();
 
-        boolean pressedA = controller2.getAButtonPressed();
-        boolean pressedB = controller2.getBButtonPressed();
-        boolean pressedX = controller2.getXButtonPressed();
-        boolean pressedY = controller2.getYButtonPressed();
+        boolean pressedA = controller1.getAButtonPressed();
+        boolean pressedB = controller1.getBButtonPressed();
+        boolean pressedX = controller1.getXButtonPressed();
+        boolean pressedY = controller1.getYButtonPressed();
 
         boolean currentRT =
-                controller2.getRightTriggerAxis() > 0.5;
+                controller1.getRightTriggerAxis() > 0.5;
 
         boolean pressedRT =
                 currentRT && !lastRightTriggerState;
@@ -232,11 +238,11 @@ public class Robot extends TimedRobot {
             indexterFeedStarted = true;
         }
 
-        SmartDashboard.putBoolean("C2 A", currentA);
-        SmartDashboard.putBoolean("C2 B", currentB);
-        SmartDashboard.putBoolean("C2 X", currentX);
-        SmartDashboard.putBoolean("C2 Y", currentY);
-        SmartDashboard.putBoolean("C2 RT", currentRT);
+        SmartDashboard.putBoolean("C1 A", currentA);
+        SmartDashboard.putBoolean("C1 B", currentB);
+        SmartDashboard.putBoolean("C1 X", currentX);
+        SmartDashboard.putBoolean("C1 Y", currentY);
+        SmartDashboard.putBoolean("C1 RT", currentRT);
 
         SmartDashboard.putString(
                 "Teleop Mode",
