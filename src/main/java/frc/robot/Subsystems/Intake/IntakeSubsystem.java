@@ -2,19 +2,11 @@ package frc.robot.Subsystems.Intake;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
-import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import edu.wpi.first.wpilibj.drive.DifferentialDrive;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.kinematics.DifferentialDriveOdometry;
-
 import com.revrobotics.spark.SparkMax; //Importação para utilizar SparkMax
 import com.revrobotics.spark.SparkLowLevel.MotorType; //Importação para decidir qual motor vai ser (Brushed ou Brusheless)
 import com.revrobotics.spark.config.SparkMaxConfig; // Importação para criar e aplicar configurações no SparkMax
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;  // Importação para definir o modo de parada do motor (Brake ou Coast)
-import frc.robot.Subsystems.Indexter.IndexterSubsystem;
-
-import java.util.function.DoubleSupplier;
 
 public class IntakeSubsystem extends SubsystemBase {
     private final SparkMax Intake05Max = new SparkMax(5,MotorType.kBrushed);

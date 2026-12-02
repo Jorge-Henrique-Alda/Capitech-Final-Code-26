@@ -20,9 +20,8 @@ public class IndexterSubsystem extends SubsystemBase {
     public enum Idstate {
         OFF,
         LOW,
-        SHOOTER,
         OUTTAKE,
-
+        INDEXTER
     }
 
     public IndexterSubsystem() {
@@ -38,15 +37,15 @@ public class IndexterSubsystem extends SubsystemBase {
         );
     }
 
-    public void toggleIndexter() {
+     public void toggleIndexter() {
 
-        if (currentIdstate == Idstate.SHOOTER) {
+        if (currentIdstate == Idstate.INDEXTER) {
 
             currentIdstate = Idstate.LOW;
 
         } else {
 
-            currentIdstate = Idstate.SHOOTER;
+            currentIdstate = Idstate.INDEXTER;
         }
     }
 
@@ -64,9 +63,8 @@ public class IndexterSubsystem extends SubsystemBase {
         }
     }
 
-    public void setShooter() {
-
-        currentIdstate = Idstate.SHOOTER;
+    public void setIndexter() {
+        currentIdstate = Idstate.INDEXTER;
     }
 
     public void setOuttake() {
@@ -98,21 +96,21 @@ public class IndexterSubsystem extends SubsystemBase {
 
             case LOW:
 
-                Indexter06Max.set(-0.25);
+                Indexter06Max.set(0.25);
 
                 break;
 
 
-            case SHOOTER:
+            case INDEXTER:
 
-                Indexter06Max.set(-0.5);
+                Indexter06Max.set(0.5);
 
                 break;
 
 
             case OUTTAKE:
 
-                Indexter06Max.set(0.5);
+                Indexter06Max.set(-0.5);
 
                 break;
         }

@@ -3,7 +3,6 @@ package frc.robot.Autonomous;
 import edu.wpi.first.wpilibj.Timer;
 
 import frc.robot.Subsystems.Driver.DriverSubsystem;
-import frc.robot.Subsystems.IndexterS.IndexterSSubsystem;
 import frc.robot.Subsystems.Intake.IntakeSubsystem;
 import frc.robot.Subsystems.Shooter.ShooterSubsystem;
 import frc.robot.Subsystems.Indexter.IndexterSubsystem;
@@ -14,7 +13,6 @@ public class Saida1Auto implements AutonomousRoutine {
     private final IntakeSubsystem intake;
     private final ShooterSubsystem shooter;
     private final IndexterSubsystem indexter;
-    private final IndexterSSubsystem indexterShooter;
 
 
     // === TEMPORIZADOR ===
@@ -38,11 +36,10 @@ public class Saida1Auto implements AutonomousRoutine {
     public Saida1Auto(DriverSubsystem drivetrain,
                       IntakeSubsystem intake,
                       IndexterSubsystem indexter,
-                      ShooterSubsystem shooter, IndexterSSubsystem indexterShooter) {
+                      ShooterSubsystem shooter) {
         this.drivetrain = drivetrain;
         this.intake = intake;
         this.indexter = indexter;
-        this.indexterShooter = indexterShooter;
         this.shooter = shooter;
     }
 
@@ -54,7 +51,6 @@ public class Saida1Auto implements AutonomousRoutine {
 
         intake.setOFF();
         indexter.setOFF();
-        indexterShooter.setOFF();
         shooter.setOFF();
 
         currentState = AutoState.PREPARING;
@@ -77,7 +73,6 @@ public class Saida1Auto implements AutonomousRoutine {
                 if (timer.hasElapsed(0.25)) {
                     intake.setLOW();
                     indexter.setLOW();
-                    indexterShooter.setLOW();
                     shooter.setLOW();
 
                     timer.restart();
@@ -94,7 +89,6 @@ public class Saida1Auto implements AutonomousRoutine {
 
                     intake.setOFF();
                     indexter.setOFF();
-                    indexterShooter.setOFF();
                     shooter.setOFF();
 
                     timer.stop();
@@ -106,7 +100,6 @@ public class Saida1Auto implements AutonomousRoutine {
 
                     intake.setLOW();
                     indexter.setLOW();
-                    indexterShooter.setLOW();
                     shooter.setLOW();
                 }
 
@@ -118,9 +111,10 @@ public class Saida1Auto implements AutonomousRoutine {
 
                 intake.setOFF();
                 indexter.setOFF();
-                indexterShooter.setOFF();
                 shooter.setOFF();
 
+                break;
+            default:
                 break;
         }
     }
@@ -143,7 +137,6 @@ public class Saida1Auto implements AutonomousRoutine {
 
         intake.setOFF();
         indexter.setOFF();
-        indexterShooter.setOFF();
         shooter.setOFF();
 
         currentState = AutoState.FINISH;

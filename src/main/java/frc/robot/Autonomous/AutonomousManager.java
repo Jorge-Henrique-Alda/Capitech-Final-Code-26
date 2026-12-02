@@ -1,7 +1,6 @@
 package frc.robot.Autonomous;
 
 import frc.robot.Subsystems.Driver.DriverSubsystem;
-import frc.robot.Subsystems.IndexterS.IndexterSSubsystem;
 import frc.robot.Subsystems.Intake.IntakeSubsystem;
 import frc.robot.Subsystems.Shooter.ShooterSubsystem;
 import frc.robot.Subsystems.Indexter.IndexterSubsystem;
@@ -13,18 +12,16 @@ public class AutonomousManager {
     private final IntakeSubsystem intake;
     private final IndexterSubsystem indexter;
     private final ShooterSubsystem shooter;
-    private final IndexterSSubsystem indexterShooter;
 
     // === AUTONOMOUS ATUAL ===
     private AutonomousRoutine activeRoutine;
 
-    public AutonomousManager(DriverSubsystem drivetrain, IntakeSubsystem intake, IndexterSubsystem indexter, IndexterSSubsystem indexterShooter, ShooterSubsystem shooter) {
+    public AutonomousManager(DriverSubsystem drivetrain, IntakeSubsystem intake, IndexterSubsystem indexter,  ShooterSubsystem shooter) {
 
         this.drivetrain = drivetrain;
         this.intake = intake;
         this.indexter = indexter;
         this.shooter = shooter;
-        this.indexterShooter = indexterShooter;
     }
     // === INICIAR AUTONOMOUS ===
     public void start(String selectedAuto) {
@@ -39,8 +36,8 @@ public class AutonomousManager {
                         drivetrain,
                         intake,
                         indexter,
-                        shooter,
-                        indexterShooter
+                        shooter
+
                 );
 
                 break;
@@ -84,7 +81,5 @@ public class AutonomousManager {
         intake.setOFF();
         indexter.setOFF();
         shooter.setOFF();
-        indexterShooter.setOFF();
-
     }
 }
