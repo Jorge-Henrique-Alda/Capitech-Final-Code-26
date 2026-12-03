@@ -70,11 +70,11 @@ public class ShooterSubsystem extends SubsystemBase {
 
                 break;
 
-            case SHOOTER: Shooter08Max.set(-0.5);
+            case SHOOTER: Shooter08Max.set(-0.3);
 
                 break;
 
-            case OUTTAKE: Shooter08Max.set(0.5);
+            case OUTTAKE: Shooter08Max.set(0.3);
 
                 break;
 

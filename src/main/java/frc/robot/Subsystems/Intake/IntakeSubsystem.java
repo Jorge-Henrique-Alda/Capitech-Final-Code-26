@@ -69,7 +69,7 @@ public class IntakeSubsystem extends SubsystemBase {
 
                 break;
 
-            case INTAKE: Intake05Max.set(-0.5);
+            case INTAKE: Intake05Max.set(-0.55);
 
                 break;
 

@@ -2,6 +2,7 @@ package frc.robot;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj.XboxController;
@@ -29,6 +30,7 @@ public class Robot extends TimedRobot {
     private final ShooterSubsystem shooter = new ShooterSubsystem();
     private final IndexterSubsystem indexter = new IndexterSubsystem();
 
+
     // === AUTONOMOUS MANAGER ===
     private final AutonomousManager autonomous =
             new AutonomousManager(
@@ -44,14 +46,16 @@ public class Robot extends TimedRobot {
         LOW,
         INTAKE,
         SHOOTER,
-        OUTTAKE,
-        INDEXTER
+        OUTTAKE
     }
 
     private Modo modo = Modo.OFF;
+    private final Timer tiroTimer = new Timer();
     private boolean lastRightTriggerState = false;
 
     private void setModo(Modo novo) {
+
+        modo = novo;
 
         intake.setOFF();
         indexter.setOFF();
@@ -66,6 +70,7 @@ public class Robot extends TimedRobot {
 
             case SHOOTER:
                 shooter.setShooter();
+                tiroTimer.restart();
 
                 break;
 
@@ -90,11 +95,6 @@ public class Robot extends TimedRobot {
                 indexter.setOFF();
                 shooter.setOFF();
                 break;
-
-                case INDEXTER:
-                      intake.setOFF();
-                indexter.setIndexter();
-                shooter.setOFF();
         }
     }
 
@@ -164,10 +164,10 @@ public class Robot extends TimedRobot {
 
         double velocidade =
                 -MathUtil.applyDeadband(
-                        controller1.getLeftY(), 0.1);
+                        -controller1.getLeftY(), 0.1);
 
         double giro =
-                -MathUtil.applyDeadband(
+                MathUtil.applyDeadband(
                         controller1.getRightX(), 0.1);
 
         drivetrain.arcadeDrive(velocidade, giro);
@@ -176,13 +176,11 @@ public class Robot extends TimedRobot {
         boolean currentB = controller1.getBButton();
         boolean currentX = controller1.getXButton();
         boolean currentY = controller1.getYButton();
-        boolean currentRB = controller1.getRightBumperButton();
 
         boolean pressedA = controller1.getAButtonPressed();
         boolean pressedB = controller1.getBButtonPressed();
         boolean pressedX = controller1.getXButtonPressed();
         boolean pressedY = controller1.getYButtonPressed();
-        boolean pressedRB = controller1.getRightBumperButtonPressed();
 
         boolean currentRT =
                 controller1.getRightTriggerAxis() > 0.5;
@@ -215,18 +213,20 @@ public class Robot extends TimedRobot {
             setModo(
                     modo == Modo.SHOOTER ? Modo.OFF : Modo.SHOOTER);
         }
-        else if (pressedRB) {
 
-            setModo(
-                    modo == Modo.INDEXTER ? Modo.OFF : Modo.INDEXTER);
-        }
+if (controller1.getRightBumperButtonPressed()) {
+    indexter.toggleIndexter();
+}
+
+SmartDashboard.putString("Indexter State", indexter.getState().toString());
+
+SmartDashboard.putBoolean("C1 RB", controller1.getRightBumperButton());
 
         SmartDashboard.putBoolean("C1 A", currentA);
         SmartDashboard.putBoolean("C1 B", currentB);
         SmartDashboard.putBoolean("C1 X", currentX);
         SmartDashboard.putBoolean("C1 Y", currentY);
         SmartDashboard.putBoolean("C1 RT", currentRT);
-        SmartDashboard.putBoolean("C1 RB", currentRB);
 
         SmartDashboard.putString(
                 "Teleop Mode",

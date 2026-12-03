@@ -37,19 +37,6 @@ public class IndexterSubsystem extends SubsystemBase {
         );
     }
 
-     public void toggleIndexter() {
-
-        if (currentIdstate == Idstate.INDEXTER) {
-
-            currentIdstate = Idstate.LOW;
-
-        } else {
-
-            currentIdstate = Idstate.INDEXTER;
-        }
-    }
-
-
     // Alterna entre OUTTAKE e LOW
     public void toggleOuttake() {
 
@@ -62,6 +49,18 @@ public class IndexterSubsystem extends SubsystemBase {
             currentIdstate = Idstate.OUTTAKE;
         }
     }
+
+    public void toggleIndexter() {
+    if (currentIdstate == Idstate.INDEXTER) {
+        currentIdstate = Idstate.OFF;   // antes era LOW
+    } else {
+        currentIdstate = Idstate.INDEXTER;
+    }
+}
+
+public Idstate getState() {
+    return currentIdstate;
+}
 
     public void setIndexter() {
         currentIdstate = Idstate.INDEXTER;
@@ -103,7 +102,7 @@ public class IndexterSubsystem extends SubsystemBase {
 
             case INDEXTER:
 
-                Indexter06Max.set(0.5);
+                Indexter06Max.set(0.6);
 
                 break;
 
